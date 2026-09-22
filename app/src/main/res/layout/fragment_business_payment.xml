@@ -30,43 +30,10 @@
                 android:orientation="vertical"
                 android:padding="@dimen/space_lg">
 
-                <TextView
-                    android:id="@+id/statusTitleTextView"
-                    style="@style/TextAppearance.Kumbaram.Title2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/subscription_expired_title" />
-
-                <TextView
-                    android:id="@+id/statusMessageTextView"
-                    style="@style/TextAppearance.Kumbaram.Body"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_sm"
-                    android:text="@string/subscription_expired_message"
-                    android:textColor="@color/secondary_text" />
-
-                <TextView
-                    android:id="@+id/remainingDaysTextView"
-                    style="@style/TextAppearance.Kumbaram.MetricValue"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_md"
-                    tools:text="12 gün kaldı" />
-
-                <TextView
-                    android:id="@+id/expiryDateTextView"
-                    style="@style/TextAppearance.Kumbaram.Caption"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_xxs"
-                    tools:text="Bitiş tarihi: 12 Eylül 2026" />
-
                 <com.google.android.material.card.MaterialCardView
                     style="@style/Widget.Kumbaram.Card"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_lg">
+                    android:layout_height="wrap_content">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -75,66 +42,61 @@
                         android:padding="@dimen/space_md">
 
                         <TextView
-                            style="@style/Widget.Kumbaram.Text.SectionHeader"
+                            android:id="@+id/statusTitleTextView"
+                            style="@style/TextAppearance.Kumbaram.Title3"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/payment_label_phone" />
+                            android:text="@string/subscription_expired_title" />
 
                         <TextView
-                            android:id="@+id/phoneTextView"
-                            style="@style/TextAppearance.Kumbaram.Headline"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_xxs"
-                            tools:text="0552 554 50 09" />
-
-                        <TextView
-                            style="@style/Widget.Kumbaram.Text.SectionHeader"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_md"
-                            android:text="@string/payment_label_price" />
-
-                        <TextView
-                            android:id="@+id/priceTextView"
-                            style="@style/TextAppearance.Kumbaram.Headline"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_xxs"
-                            tools:text="499 TL" />
-
-                        <TextView
-                            style="@style/Widget.Kumbaram.Text.SectionHeader"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_md"
-                            android:text="@string/payment_label_description" />
-
-                        <TextView
-                            android:id="@+id/descriptionTextView"
+                            android:id="@+id/statusMessageTextView"
                             style="@style/TextAppearance.Kumbaram.Body"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_xxs"
-                            android:text="@string/payment_contact_description"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:text="@string/subscription_expired_message"
                             android:textColor="@color/secondary_text" />
+
+                        <TextView
+                            android:id="@+id/remainingDaysTextView"
+                            style="@style/TextAppearance.Kumbaram.MetricValue"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_md"
+                            tools:text="12 gün kaldı" />
+
+                        <TextView
+                            android:id="@+id/expiryDateTextView"
+                            style="@style/TextAppearance.Kumbaram.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xxs"
+                            tools:text="Bitiş tarihi: 12 Eylül 2026" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Kumbaram.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md">
+
+                    <TextView
+                        android:id="@+id/infoTextView"
+                        style="@style/TextAppearance.Kumbaram.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/space_md"
+                        android:text="@string/subscription_suspended_info"
+                        android:textColor="@color/secondary_text" />
+                </com.google.android.material.card.MaterialCardView>
+
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/whatsappButton"
+                    android:id="@+id/checkStatusButton"
                     style="@style/Widget.Kumbaram.Button"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/button_height"
                     android:layout_marginTop="@dimen/space_lg"
-                    android:text="@string/payment_whatsapp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/checkStatusButton"
-                    style="@style/Widget.Kumbaram.Button.Outline"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/button_height"
-                    android:layout_marginTop="@dimen/space_sm"
                     android:text="@string/payment_check_status" />
 
                 <com.google.android.material.button.MaterialButton
@@ -144,6 +106,15 @@
                     android:layout_height="@dimen/button_height"
                     android:layout_marginTop="@dimen/space_sm"
                     android:text="@string/sign_out"
+                    android:visibility="gone" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/deleteAccountButton"
+                    style="@style/Widget.Kumbaram.Button.Text.Destructive"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/min_touch_target"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:text="@string/delete_account"
                     android:visibility="gone" />
             </LinearLayout>
         </ScrollView>

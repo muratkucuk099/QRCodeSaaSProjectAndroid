@@ -97,18 +97,20 @@ data class PushNotificationSendResult(
     val message: String
 )
 
-/** iOS `AppPublicConfig.swift` — `app_config/public`. */
+/** iOS `AppPublicConfig.swift` — `app_config/public`. Abonelik tahsilatı uygulama dışındadır. */
 data class AppPublicConfig(
     val phone: String,
     val price: String
 ) {
     companion object {
+        val fallback = AppPublicConfig(phone = "", price = "")
+
         fun fromMap(data: Map<String, Any?>?): AppPublicConfig? {
             if (data == null) return null
             val phone = data.stringValue("phone")?.takeIf { it.isNotEmpty() } ?: return null
             return AppPublicConfig(
                 phone = phone,
-                price = data.stringValue("price") ?: return null
+                price = data.stringValue("price").orEmpty()
             )
         }
 

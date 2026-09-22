@@ -288,7 +288,9 @@
     <string name="subscription_active_title">Aboneliğiniz aktif</string>
     <string name="subscription_active_message">Uygulamayı kullanmaya devam edebilirsiniz.</string>
     <string name="subscription_expired_title">Abonelik süreniz doldu</string>
-    <string name="subscription_expired_message">Ödeme yaparak kumbaram işletme panelini tekrar kullanabilirsiniz.</string>
+    <string name="subscription_expired_message">İşletme paneliniz geçici olarak kullanıma kapalı.</string>
+    <string name="subscription_active_info">Aboneliğiniz aktif. Kalan sürenizi bu ekrandan takip edebilirsiniz. Abonelik yenilemeleri Kumbaram ekibi tarafından işletmenizle ayrı yürütülür; uygulama üzerinden ödeme alınmaz.</string>
+    <string name="subscription_suspended_info">Hesabınız geçici olarak askıya alındı. Abonelik yenilemesi için Kumbaram ekibi sizinle iletişime geçer veya sizinle görüşme sonrası hesabınız yeniden açılır.</string>
     <string name="subscription_no_date">Abonelik tarihi tanımlı değil</string>
     <string name="subscription_days_remaining">%1$d gün kaldı</string>
     <string name="subscription_last_day">Son gün</string>
@@ -300,15 +302,8 @@
     <string name="subscription_status_inactive">Pasif abonelik</string>
     <string name="subscription_passive">Pasif</string>
 
-    <string name="payment_label_phone">Telefon</string>
-    <string name="payment_label_price">Fiyat</string>
-    <string name="payment_label_description">Açıklama</string>
-    <string name="payment_contact_description">Detaylar için iletişime geçiniz.</string>
-    <string name="payment_whatsapp">WhatsApp ile İletişime Geç</string>
     <string name="payment_check_status">Durumu Kontrol Et</string>
-    <string name="payment_status_button">Ödeme Durumu</string>
-    <string name="whatsapp_not_found_title">WhatsApp bulunamadı</string>
-    <string name="whatsapp_not_found_message">Mesaj göndermek için cihazınızda WhatsApp yüklü olmalıdır.</string>
+    <string name="payment_status_button">Abonelik Durumu</string>
     <!-- endregion -->
 
     <!-- region Ana admin -->

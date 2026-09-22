@@ -17,7 +17,6 @@ import murat.com.saasproject.data.model.AppPublicConfig
 import murat.com.saasproject.data.model.Business
 import murat.com.saasproject.data.model.BusinessSubscriptionAccess
 import murat.com.saasproject.data.remote.CloudFunctionsApi
-import murat.com.saasproject.domain.config.BusinessPaymentConfig
 import murat.com.saasproject.domain.config.CloudFunctionsConfig
 import murat.com.saasproject.domain.config.FirestorePaths
 import murat.com.saasproject.domain.config.StoragePaths
@@ -296,19 +295,15 @@ class BusinessRepository(
     // region App public config
 
     /**
-     * iOS `fetchAppPublicConfig` — ödeme iletişim bilgisi. Doküman yoksa veya okuma
-     * başarısızsa hata döndürmek yerine yerel fallback kullanılır (iOS ile aynı davranış),
-     * böylece ödeme ekranı hiçbir zaman boş görünmez.
+     * iOS `fetchAppPublicConfig` — isteğe bağlı genel ayarlar. Doküman yoksa veya okuma
+     * başarısızsa hata döndürmek yerine boş fallback kullanılır.
      */
     suspend fun fetchAppPublicConfig(forceRefresh: Boolean = false): AppPublicConfig {
         if (!forceRefresh) {
             cache.appPublicConfig()?.let { return it }
         }
 
-        val fallback = AppPublicConfig(
-            phone = BusinessPaymentConfig.FALLBACK_PHONE,
-            price = BusinessPaymentConfig.FALLBACK_PRICE
-        )
+        val fallback = AppPublicConfig.fallback
 
         return try {
             val snapshot = db.collection(FirestorePaths.APP_CONFIG)

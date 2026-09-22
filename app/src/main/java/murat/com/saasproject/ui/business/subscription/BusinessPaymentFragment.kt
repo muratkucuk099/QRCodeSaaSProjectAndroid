@@ -13,11 +13,9 @@ import kotlinx.coroutines.launch
 import murat.com.saasproject.R
 import murat.com.saasproject.data.model.BusinessSubscriptionAccess
 import murat.com.saasproject.databinding.FragmentBusinessPaymentBinding
-import murat.com.saasproject.domain.validation.WhatsAppLink
 import murat.com.saasproject.ui.SessionViewModel
 import murat.com.saasproject.ui.common.collectEvents
 import murat.com.saasproject.ui.common.collectWhileStarted
-import murat.com.saasproject.ui.common.openUrl
 import murat.com.saasproject.ui.common.resolveErrorMessage
 import murat.com.saasproject.ui.common.showAlert
 import murat.com.saasproject.ui.common.showConfirmDialog
@@ -53,6 +51,7 @@ class BusinessPaymentFragment : Fragment(R.layout.fragment_business_payment) {
         }
 
         binding.signOutButton.isVisible = gateMode
+        binding.deleteAccountButton.isVisible = gateMode
         binding.signOutButton.setOnClickListener {
             showConfirmDialog(
                 title = getString(R.string.sign_out),
@@ -65,15 +64,24 @@ class BusinessPaymentFragment : Fragment(R.layout.fragment_business_payment) {
                 }
             }
         }
-        binding.whatsappButton.setOnClickListener {
-            val phone = viewModel.ui.value.config?.phone ?: return@setOnClickListener
-            if (!requireContext().openUrl(WhatsAppLink.chatUrl(phone))) {
-                showAlert(R.string.whatsapp_not_found_title, R.string.whatsapp_not_found_message)
+        binding.deleteAccountButton.setOnClickListener {
+            showConfirmDialog(
+                title = getString(R.string.delete_account),
+                message = getString(R.string.delete_account_confirm_message),
+                confirmRes = R.string.delete,
+                destructive = true
+            ) {
+                viewModel.deleteAccount()
             }
         }
         binding.checkStatusButton.setOnClickListener { viewModel.refreshStatus() }
 
-        collectWhileStarted(viewModel.isLoading) { binding.loadingOverlay.root.isVisible = it }
+        collectWhileStarted(viewModel.isLoading) { isLoading ->
+            binding.loadingOverlay.root.isVisible = isLoading
+            binding.checkStatusButton.isEnabled = !isLoading
+            binding.signOutButton.isEnabled = !isLoading
+            binding.deleteAccountButton.isEnabled = !isLoading
+        }
         collectWhileStarted(viewModel.ui, ::render)
         collectEvents(viewModel.events) { event ->
             when (event) {
@@ -81,6 +89,15 @@ class BusinessPaymentFragment : Fragment(R.layout.fragment_business_payment) {
                     if (gateMode) sessionViewModel.refreshBusinessAccess()
                     else findNavController().navigateUp()
                 }
+                PaymentEvent.AccountDeleted -> sessionViewModel.onAccountDeleted()
+                PaymentEvent.MainAdminNotDeletable -> showAlert(
+                    titleRes = R.string.delete_account,
+                    messageRes = R.string.delete_account_main_admin
+                )
+                PaymentEvent.RequiresRecentLogin -> showAlert(
+                    titleRes = R.string.delete_account,
+                    messageRes = R.string.delete_account_requires_recent_login
+                )
                 is PaymentEvent.Failure -> showAlert(
                     getString(R.string.generic_error_title),
                     requireContext().resolveErrorMessage(event.message)
@@ -89,11 +106,6 @@ class BusinessPaymentFragment : Fragment(R.layout.fragment_business_payment) {
         }
 
         viewModel.load()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        viewModel.reloadPublicConfig()
     }
 
     private fun render(ui: PaymentUi) {
@@ -105,14 +117,15 @@ class BusinessPaymentFragment : Fragment(R.layout.fragment_business_payment) {
         binding.statusMessageTextView.setText(
             if (canUse) R.string.subscription_active_message else R.string.subscription_expired_message
         )
+        binding.infoTextView.setText(
+            if (canUse) R.string.subscription_active_info else R.string.subscription_suspended_info
+        )
         binding.remainingDaysTextView.text = paymentRemainingText(access)
         val expiry = access?.business?.subscriptionExpiresAt
         binding.expiryDateTextView.text = getString(
             R.string.subscription_expiry_date,
             expiry?.let(Formatters::longDate) ?: getString(R.string.empty_value)
         )
-        binding.phoneTextView.text = ui.config?.phone.orEmpty()
-        binding.priceTextView.text = ui.config?.price.orEmpty()
     }
 
     /** iOS `BusinessPaymentViewModel.remainingDaysLabel`. */

@@ -10,10 +10,8 @@ object MainAdminConfig {
     const val SUBSCRIPTION_SHORTEN_DAYS = 30
 }
 
-/** iOS `BusinessPaymentConfig.swift` karşılığı. */
+/** iOS `BusinessPaymentConfig.swift` karşılığı. Abonelik tahsilatı uygulama dışındadır. */
 object BusinessPaymentConfig {
-    const val FALLBACK_PHONE = "0552 554 50 09"
-    const val FALLBACK_PRICE = "—"
     const val TRIAL_DAYS = 30
 }
 
