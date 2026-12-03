@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "849412597288-sdikma35qtbdgbdtcl921gq7lvugspu1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "murat.com.saasproject",
+            "certificate_hash": "361f43011e00e40f5b77d8e2a4a94aa3802ec46b"
+          }
+        },
+        {
           "client_id": "849412597288-pluttibmoa1aao544oork439oehop1pn.apps.googleusercontent.com",
           "client_type": 3
         }

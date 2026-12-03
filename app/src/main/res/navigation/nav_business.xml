@@ -45,6 +45,9 @@
         <action
             android:id="@+id/action_profile_to_payment"
             app:destination="@id/paymentProfileFragment" />
+        <action
+            android:id="@+id/action_profile_to_accountProfile"
+            app:destination="@id/accountProfileFragment" />
     </fragment>
 
     <fragment
@@ -56,4 +59,9 @@
             android:defaultValue="false"
             app:argType="boolean" />
     </fragment>
+
+    <fragment
+        android:id="@+id/accountProfileFragment"
+        android:name="murat.com.saasproject.ui.account.AccountProfileFragment"
+        android:label="@string/account_profile_title" />
 </navigation>

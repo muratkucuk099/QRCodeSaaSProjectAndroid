@@ -1,6 +1,7 @@
 package murat.com.saasproject.data
 
 import murat.com.saasproject.data.repository.AccountDeletionRepository
+import murat.com.saasproject.data.repository.AccountProfileRepository
 import murat.com.saasproject.data.repository.AuthRepository
 import murat.com.saasproject.data.repository.BusinessRepository
 import murat.com.saasproject.data.repository.NotificationRepository
@@ -25,4 +26,5 @@ object ServiceLocator {
     val notificationRepository: NotificationRepository by lazy { NotificationRepository() }
     val statsRepository: StatsRepository by lazy { StatsRepository() }
     val accountDeletionRepository: AccountDeletionRepository by lazy { AccountDeletionRepository() }
+    val accountProfileRepository: AccountProfileRepository by lazy { AccountProfileRepository() }
 }

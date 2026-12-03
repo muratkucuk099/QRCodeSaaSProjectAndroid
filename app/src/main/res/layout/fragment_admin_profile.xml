@@ -18,16 +18,7 @@
             android:layout_height="wrap_content"
             app:navigationIcon="@drawable/ic_menu"
             app:navigationContentDescription="@string/account_menu"
-            app:title="@string/tab_profile">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/editSaveButton"
-                style="@style/Widget.Kumbaram.Button.Text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:text="@string/edit" />
-        </com.google.android.material.appbar.MaterialToolbar>
+            app:title="@string/tab_profile" />
 
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:id="@+id/swipeRefresh"
@@ -46,76 +37,55 @@
                     android:orientation="vertical"
                     android:padding="@dimen/space_md">
 
-                    <ImageView
-                        android:id="@+id/logoImageView"
-                        android:layout_width="@dimen/profile_avatar"
-                        android:layout_height="@dimen/profile_avatar"
-                        android:layout_gravity="center_horizontal"
-                        android:background="@drawable/bg_image_placeholder"
-                        android:contentDescription="@string/cd_business_logo"
-                        android:scaleType="centerCrop" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/changeLogoButton"
-                        style="@style/Widget.Kumbaram.Button.Text"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center_horizontal"
-                        android:text="@string/admin_profile_change_logo"
-                        android:visibility="gone" />
-
-                    <TextView
-                        android:id="@+id/nameTextView"
-                        style="@style/TextAppearance.Kumbaram.Title2"
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/Widget.Kumbaram.Card"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_md"
-                        android:gravity="center"
-                        tools:text="KAFE ADI" />
+                        android:layout_height="wrap_content">
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/nameInputLayout"
-                        style="@style/Widget.Kumbaram.TextInputLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_md"
-                        android:hint="@string/business_sign_up_name_hint"
-                        android:visibility="gone">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/nameEditText"
-                            style="@style/Widget.Kumbaram.TextInputEditText"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:inputType="textCapCharacters" />
-                    </com.google.android.material.textfield.TextInputLayout>
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="@dimen/space_md">
 
-                    <TextView
-                        android:id="@+id/phoneTextView"
-                        style="@style/TextAppearance.Kumbaram.Body"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_xs"
-                        android:gravity="center"
-                        android:textColor="@color/secondary_text"
-                        tools:text="0552 554 50 09" />
+                            <com.google.android.material.imageview.ShapeableImageView
+                                android:id="@+id/logoImageView"
+                                android:layout_width="@dimen/profile_avatar"
+                                android:layout_height="@dimen/profile_avatar"
+                                android:background="@color/image_placeholder"
+                                android:contentDescription="@string/cd_business_logo"
+                                android:padding="@dimen/space_xs"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_business"
+                                app:shapeAppearanceOverlay="@style/ShapeAppearance.Kumbaram.Circle"
+                                app:strokeColor="@color/border"
+                                app:strokeWidth="@dimen/hairline" />
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/phoneInputLayout"
-                        style="@style/Widget.Kumbaram.TextInputLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_sm"
-                        android:hint="@string/business_sign_up_phone_hint"
-                        android:visibility="gone">
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_md"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
 
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/phoneEditText"
-                            style="@style/Widget.Kumbaram.TextInputEditText"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:inputType="phone" />
-                    </com.google.android.material.textfield.TextInputLayout>
+                                <TextView
+                                    android:id="@+id/nameTextView"
+                                    style="@style/TextAppearance.Kumbaram.Title2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    tools:text="KAFE ADI" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/profileInfoButton"
+                                    style="@style/Widget.Kumbaram.Button.Outline"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/compact_button_height"
+                                    android:layout_marginTop="@dimen/space_sm"
+                                    android:text="@string/account_profile_button" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
                     <com.google.android.material.card.MaterialCardView
                         style="@style/Widget.Kumbaram.Card"
@@ -206,7 +176,8 @@
                         style="@style/Widget.Kumbaram.Card"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_md">
+                        android:layout_marginTop="@dimen/space_md"
+                        android:layout_marginBottom="@dimen/space_lg">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -282,55 +253,6 @@
                             <include
                                 android:id="@+id/statTopRecipient"
                                 layout="@layout/item_stat_row" />
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <com.google.android.material.card.MaterialCardView
-                        style="@style/Widget.Kumbaram.Card"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_md"
-                        android:layout_marginBottom="@dimen/space_lg">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="@dimen/space_md">
-
-                            <TextView
-                                style="@style/TextAppearance.Kumbaram.Headline"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="@string/admin_profile_section_business" />
-
-                            <TextView
-                                android:id="@+id/rulesTextView"
-                                style="@style/TextAppearance.Kumbaram.Body"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/space_sm"
-                                android:textColor="@color/secondary_text"
-                                tools:text="Her alışverişte 1 puan" />
-
-                            <com.google.android.material.textfield.TextInputLayout
-                                android:id="@+id/rulesInputLayout"
-                                style="@style/Widget.Kumbaram.TextInputLayout"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/space_sm"
-                                android:hint="@string/admin_profile_rules_hint"
-                                android:visibility="gone">
-
-                                <com.google.android.material.textfield.TextInputEditText
-                                    android:id="@+id/rulesEditText"
-                                    style="@style/Widget.Kumbaram.TextInputEditText"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:gravity="top"
-                                    android:inputType="textCapSentences|textMultiLine"
-                                    android:minLines="3" />
-                            </com.google.android.material.textfield.TextInputLayout>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>

@@ -15,15 +15,31 @@
         app:navigationContentDescription="@string/account_menu"
         app:title="@string/app_name">
 
-        <ImageButton
-            android:id="@+id/notificationsButton"
-            android:layout_width="@dimen/min_touch_target"
-            android:layout_height="@dimen/min_touch_target"
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_gravity="end"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_notifications"
-            android:src="@drawable/ic_bell"
-            app:tint="@color/primary" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/profileInfoButton"
+                android:layout_width="@dimen/min_touch_target"
+                android:layout_height="@dimen/min_touch_target"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_account_profile"
+                android:src="@drawable/ic_person"
+                app:tint="@color/primary" />
+
+            <ImageButton
+                android:id="@+id/notificationsButton"
+                android:layout_width="@dimen/min_touch_target"
+                android:layout_height="@dimen/min_touch_target"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_notifications"
+                android:src="@drawable/ic_bell"
+                app:tint="@color/primary" />
+        </LinearLayout>
     </com.google.android.material.appbar.MaterialToolbar>
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout

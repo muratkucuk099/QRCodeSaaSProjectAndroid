@@ -1,12 +1,7 @@
 package murat.com.saasproject.ui.business
 
-import android.graphics.ImageDecoder
-import android.os.Build
 import android.os.Bundle
-import android.provider.MediaStore
 import android.view.View
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -30,32 +25,12 @@ class AdminProfileFragment : Fragment(R.layout.fragment_admin_profile) {
 
     private val binding by viewBinding(FragmentAdminProfileBinding::bind)
     private val viewModel: AdminProfileViewModel by viewModels()
-    private var editing = false
-
-    private val imagePicker = registerForActivityResult(
-        ActivityResultContracts.PickVisualMedia()
-    ) { uri ->
-        if (uri == null) return@registerForActivityResult
-        val bitmap = runCatching {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                ImageDecoder.decodeBitmap(ImageDecoder.createSource(requireContext().contentResolver, uri))
-            } else {
-                @Suppress("DEPRECATION")
-                MediaStore.Images.Media.getBitmap(requireContext().contentResolver, uri)
-            }
-        }.getOrNull()
-        if (bitmap != null) {
-            viewModel.pendingLogo = bitmap
-            binding.logoImageView.setImageBitmap(bitmap)
-        }
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.toolbar.setNavigationOnClickListener { AccountMenuBottomSheet.show(this) }
-        binding.editSaveButton.setOnClickListener { onEditSave() }
-        binding.changeLogoButton.setOnClickListener {
-            imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        binding.profileInfoButton.setOnClickListener {
+            findNavController().navigate(R.id.action_profile_to_accountProfile)
         }
         binding.openPaymentButton.setOnClickListener {
             findNavController().navigate(R.id.action_profile_to_payment)
@@ -70,47 +45,23 @@ class AdminProfileFragment : Fragment(R.layout.fragment_admin_profile) {
         viewModel.load()
     }
 
-    private fun onEditSave() {
-        if (!editing) {
-            editing = true
-            applyEditMode()
-            return
+    override fun onResume() {
+        super.onResume()
+        if (viewModel.ui.value.business != null) {
+            viewModel.load(forceRefresh = true)
         }
-        val name = binding.nameEditText.text?.toString()?.trim().orEmpty()
-        val phone = binding.phoneEditText.text?.toString()?.trim().orEmpty()
-        if (name.isEmpty() || phone.isEmpty()) {
-            if (name.isEmpty()) binding.nameInputLayout.error = getString(R.string.validation_all_fields_required)
-            if (phone.isEmpty()) binding.phoneInputLayout.error = getString(R.string.validation_all_fields_required)
-            return
-        }
-        editing = false
-        applyEditMode()
-        viewModel.save(name, phone, binding.rulesEditText.text?.toString())
-    }
-
-    private fun applyEditMode() {
-        binding.editSaveButton.setText(if (editing) R.string.save else R.string.edit)
-        binding.nameTextView.isVisible = !editing
-        binding.phoneTextView.isVisible = !editing
-        binding.rulesTextView.isVisible = !editing
-        binding.nameInputLayout.isVisible = editing
-        binding.phoneInputLayout.isVisible = editing
-        binding.rulesInputLayout.isVisible = editing
-        binding.changeLogoButton.isVisible = editing
     }
 
     private fun render(ui: AdminProfileUi) {
         val business = ui.business ?: return
         binding.nameTextView.text = business.name
-        binding.phoneTextView.text = business.phone
-        if (!editing) {
-            binding.nameEditText.setText(business.name)
-            binding.phoneEditText.setText(business.phone)
-            binding.rulesEditText.setText(business.pointEarningRules.orEmpty())
-            binding.logoImageView.loadRemoteImage(business.logoURL)
-        }
-        binding.rulesTextView.text =
-            business.displayPointEarningRules ?: getString(R.string.point_earning_rules_empty)
+        val hasLogo = !business.logoURL.isNullOrBlank()
+        val pad = if (hasLogo) 0 else resources.getDimensionPixelSize(R.dimen.space_xs)
+        binding.logoImageView.setPadding(pad, pad, pad, pad)
+        binding.logoImageView.loadRemoteImage(
+            business.logoURL,
+            placeholder = R.drawable.ic_business
+        )
 
         val access = ui.access
         if (access != null) {

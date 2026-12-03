@@ -46,6 +46,9 @@ class UserHomeFragment : Fragment(R.layout.fragment_user_home) {
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
         binding.toolbar.setNavigationOnClickListener { AccountMenuBottomSheet.show(this) }
+        binding.profileInfoButton.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_accountProfile)
+        }
         binding.notificationsButton.setOnClickListener {
             findNavController().navigate(R.id.action_home_to_notifications)
         }

@@ -15,19 +15,14 @@ import murat.com.saasproject.ui.SessionViewModel
 import murat.com.saasproject.ui.common.collectEvents
 import murat.com.saasproject.ui.common.collectWhileStarted
 import murat.com.saasproject.ui.common.resolveErrorMessage
-import murat.com.saasproject.ui.common.showAlert
 import murat.com.saasproject.ui.common.showConfirmDialog
 import murat.com.saasproject.ui.common.showSnackbar
 import murat.com.saasproject.util.DeviceId
 
 /**
- * Hesap menüsü: çıkış ve hesap silme.
+ * Hesap menüsü: yalnızca çıkış.
  *
- * IOS davranışı: `AccountSideMenuViewController` soldan açılan 300pt genişlikte bir panel.
- * ANDROID karşılığı: bottom sheet — Android'de bu tür kısa eylem listeleri için beklenen
- * kalıptır ve yan menü ana navigasyona ayrılmıştır.
- *
- * Her rol ekranından `AccountMenuBottomSheet.show(fragment)` ile açılır.
+ * Hesap silme iOS ile aynı şekilde Profil Bilgileri ekranındadır.
  */
 class AccountMenuBottomSheet : BottomSheetDialogFragment() {
 
@@ -64,17 +59,6 @@ class AccountMenuBottomSheet : BottomSheetDialogFragment() {
             }
         }
 
-        binding.deleteAccountButton.setOnClickListener {
-            showConfirmDialog(
-                title = getString(R.string.delete_account),
-                message = getString(R.string.delete_account_confirm_message),
-                confirmRes = R.string.delete,
-                destructive = true
-            ) {
-                viewModel.deleteAccount()
-            }
-        }
-
         observeViewModel()
     }
 
@@ -82,8 +66,6 @@ class AccountMenuBottomSheet : BottomSheetDialogFragment() {
         collectWhileStarted(viewModel.isLoading) { isLoading ->
             binding.accountProgress.isVisible = isLoading
             binding.signOutButton.isEnabled = !isLoading
-            binding.deleteAccountButton.isEnabled = !isLoading
-            // Yükleme sırasında sayfa kaydırılarak kapatılamaz; yarım kalmış silme olmaz.
             isCancelable = !isLoading
         }
 
@@ -93,21 +75,6 @@ class AccountMenuBottomSheet : BottomSheetDialogFragment() {
                     sessionViewModel.signOut()
                     dismiss()
                 }
-
-                AccountMenuEvent.AccountDeleted -> {
-                    sessionViewModel.onAccountDeleted()
-                    dismiss()
-                }
-
-                AccountMenuEvent.MainAdminNotDeletable -> showAlert(
-                    titleRes = R.string.delete_account,
-                    messageRes = R.string.delete_account_main_admin
-                )
-
-                AccountMenuEvent.RequiresRecentLogin -> showAlert(
-                    titleRes = R.string.delete_account,
-                    messageRes = R.string.delete_account_requires_recent_login
-                )
 
                 is AccountMenuEvent.Failure ->
                     showSnackbar(requireContext().resolveErrorMessage(event.message))
@@ -123,7 +90,6 @@ class AccountMenuBottomSheet : BottomSheetDialogFragment() {
     companion object {
         private const val TAG = "AccountMenuBottomSheet"
 
-        /** Hesap menüsünü açar. Aynı menü iki kez açılmaz. */
         fun show(fragment: Fragment) {
             val manager = fragment.childFragmentManager
             if (manager.findFragmentByTag(TAG) != null) return

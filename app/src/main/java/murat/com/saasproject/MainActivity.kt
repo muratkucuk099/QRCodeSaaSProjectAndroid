@@ -1,6 +1,7 @@
 package murat.com.saasproject
 
 import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
@@ -11,6 +12,7 @@ import androidx.navigation.fragment.NavHostFragment
 import kotlinx.coroutines.launch
 import murat.com.saasproject.databinding.ActivityMainBinding
 import murat.com.saasproject.ui.SessionViewModel
+import murat.com.saasproject.ui.common.applySystemBarInsets
 
 /**
  * Uygulamanın tek activity'si — iOS'taki `UIWindow` + `AppRootRouter` ikilisinin karşılığı.
@@ -30,8 +32,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applySystemBarInsets()
 
         observeSessionRoot()
         if (savedInstanceState != null) {

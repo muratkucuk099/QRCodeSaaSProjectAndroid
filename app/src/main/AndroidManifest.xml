@@ -17,6 +17,12 @@
         android:name="android.hardware.camera.any"
         android:required="false" />
 
+    <!-- QrScannerActivity portrait kilitli; Play bunu zorunlu saymasın diye
+         açıkça isteğe bağlı işaretlenir. Tablet / Desktop / XR yükleyebilir. -->
+    <uses-feature
+        android:name="android.hardware.screen.portrait"
+        android:required="false" />
+
     <!-- WhatsApp ile iletişim bağlantısının çözülebilmesi için (Android 11+ paket görünürlüğü) -->
     <queries>
         <intent>
@@ -27,7 +33,7 @@
 
     <application
         android:name=".KumbaramApplication"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -35,7 +41,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Kumbaram"
-        tools:targetApi="31">
+        android:usesCleartextTraffic="false"
+        tools:targetApi="36">
 
         <activity
             android:name=".MainActivity"
@@ -55,7 +62,12 @@
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.Kumbaram.QrScanner"
-            tools:ignore="LockedOrientationActivity" />
+            tools:ignore="LockedOrientationActivity">
+            <!-- API 36 büyük ekranda yön kilidini yok sayar. Kamera önizlemesi dikey kalır. -->
+            <property
+                android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY"
+                android:value="true" />
+        </activity>
 
         <service
             android:name=".service.KumbaramMessagingService"

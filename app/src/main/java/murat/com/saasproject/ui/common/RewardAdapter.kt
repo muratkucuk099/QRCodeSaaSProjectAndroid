@@ -2,6 +2,7 @@ package murat.com.saasproject.ui.common
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -24,7 +25,10 @@ class RewardAdapter(
             binding.rewardDescriptionTextView.text = reward.description
             binding.rewardPointsTextView.text =
                 binding.root.context.getString(R.string.reward_required_points, reward.requiredPoints)
-            binding.rewardImageView.loadRemoteImage(reward.imageUrl)
+            binding.imageProgress.isVisible = false
+            binding.rewardImageView.loadRemoteImage(reward.imageUrl) { loading ->
+                binding.imageProgress.isVisible = loading
+            }
             binding.root.setOnClickListener { onClick?.invoke(reward) }
             binding.root.isClickable = onClick != null
         }

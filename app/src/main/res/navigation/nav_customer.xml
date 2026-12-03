@@ -14,7 +14,15 @@
         <action
             android:id="@+id/action_home_to_rewardList"
             app:destination="@id/customerRewardListFragment" />
+        <action
+            android:id="@+id/action_home_to_accountProfile"
+            app:destination="@id/accountProfileFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/accountProfileFragment"
+        android:name="murat.com.saasproject.ui.account.AccountProfileFragment"
+        android:label="@string/account_profile_title" />
 
     <fragment
         android:id="@+id/userNotificationsFragment"

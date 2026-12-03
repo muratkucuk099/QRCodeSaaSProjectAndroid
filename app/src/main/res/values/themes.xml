@@ -29,10 +29,12 @@
         <item name="colorOutline">@color/border</item>
         <item name="colorOutlineVariant">@color/separator</item>
 
-        <!-- Sistem çubukları: iOS'taki kenarsız görünüme yakın durmak için arka planla aynı -->
-        <item name="android:statusBarColor">@color/screen_background</item>
-        <item name="android:navigationBarColor">@color/screen_background</item>
+        <!-- Sistem çubukları saydamdır (enableEdgeToEdge). İkonlar gündüz koyu.
+             Boşluk MainActivity'de padding olarak uygulanır; renk, pencere arka planından gelir. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
 
         <!-- Tipografi -->
         <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Kumbaram.LargeTitle</item>
@@ -53,9 +55,10 @@
     <!-- QR tarayıcı tam ekran koyu tema (kamera önizlemesi üzerinde beyaz kontroller) -->
     <style name="Theme.Kumbaram.QrScanner" parent="Base.Theme.Kumbaram">
         <item name="android:windowBackground">@color/black</item>
-        <item name="android:statusBarColor">@color/black</item>
-        <item name="android:navigationBarColor">@color/black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
         <item name="colorOnSurface">@color/white</item>
     </style>
 
@@ -92,5 +95,15 @@
         <item name="cornerSizeTopRight">@dimen/radius_xl</item>
         <item name="cornerSizeBottomLeft">0dp</item>
         <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Kumbaram.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="ShapeAppearance.Kumbaram.ImagePicker" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_lg</item>
     </style>
 </resources>

@@ -78,43 +78,42 @@ class AdminMainFragment : Fragment(R.layout.fragment_admin_main) {
     }
 
     private fun showActionSheet() {
+        // Material3, setMessage ile setItems birlikte verilince yalnızca mesajı çizer.
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.admin_home_action_title)
             .setMessage(R.string.admin_home_action_message)
-            .setItems(
-                arrayOf(
-                    getString(R.string.admin_home_action_give_reward),
-                    getString(R.string.admin_home_action_manual_points)
-                )
-            ) { _, which ->
-                if (which == 0) {
-                    findNavController().navigate(R.id.action_home_to_rewardSelect)
-                } else {
-                    TextInputDialog.show(
-                        this,
-                        titleRes = R.string.admin_home_points_dialog_title,
-                        messageRes = R.string.admin_home_points_dialog_message,
-                        hintRes = R.string.admin_home_points_dialog_hint,
-                        inputType = android.text.InputType.TYPE_CLASS_NUMBER
-                    ) { raw ->
-                        val points = raw.trim().toIntOrNull()
-                        if (points == null || points <= 0) {
-                            showAlert(
-                                R.string.admin_home_points_invalid_title,
-                                R.string.admin_home_points_invalid_message
-                            )
-                            return@show
-                        }
-                        selectedRewardId = null
-                        selectedRewardName = null
-                        selectedPoints = points
-                        selectedLabel = getString(R.string.admin_home_selection_points, points)
-                        updateSelectionUi()
-                    }
-                }
+            .setPositiveButton(R.string.admin_home_action_give_reward) { _, _ ->
+                findNavController().navigate(R.id.action_home_to_rewardSelect)
             }
-            .setNegativeButton(R.string.cancel, null)
+            .setNegativeButton(R.string.admin_home_action_manual_points) { _, _ ->
+                showManualPointsDialog()
+            }
+            .setNeutralButton(R.string.cancel, null)
             .show()
+    }
+
+    private fun showManualPointsDialog() {
+        TextInputDialog.show(
+            this,
+            titleRes = R.string.admin_home_points_dialog_title,
+            messageRes = R.string.admin_home_points_dialog_message,
+            hintRes = R.string.admin_home_points_dialog_hint,
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER
+        ) { raw ->
+            val points = raw.trim().toIntOrNull()
+            if (points == null || points <= 0) {
+                showAlert(
+                    R.string.admin_home_points_invalid_title,
+                    R.string.admin_home_points_invalid_message
+                )
+                return@show
+            }
+            selectedRewardId = null
+            selectedRewardName = null
+            selectedPoints = points
+            selectedLabel = getString(R.string.admin_home_selection_points, points)
+            updateSelectionUi()
+        }
     }
 
     private fun showQr(json: String) {

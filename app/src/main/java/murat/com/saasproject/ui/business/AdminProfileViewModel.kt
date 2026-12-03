@@ -1,6 +1,5 @@
 package murat.com.saasproject.ui.business
 
-import android.graphics.Bitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,8 +40,6 @@ class AdminProfileViewModel(
     private val _events = MutableStateFlow<Event<String>?>(null)
     val events: StateFlow<Event<String>?> = _events.asStateFlow()
 
-    var pendingLogo: Bitmap? = null
-
     fun load(forceRefresh: Boolean = false) {
         val businessId = authRepository.currentUserId ?: return
         viewModelScope.launch {
@@ -62,33 +59,6 @@ class AdminProfileViewModel(
 
             _isLoading.value = false
             _isRefreshing.value = false
-        }
-    }
-
-    fun save(name: String, phone: String, rules: String?) {
-        val businessId = authRepository.currentUserId ?: return
-        viewModelScope.launch {
-            _isLoading.value = true
-            val logoUrl = pendingLogo?.let { bitmap ->
-                businessRepository.uploadBusinessLogo(bitmap, businessId).getOrElse {
-                    _isLoading.value = false
-                    _events.value = Event(it.readableMessage().orEmpty())
-                    return@launch
-                }
-            }
-            businessRepository.updateBusinessProfile(
-                businessId = businessId,
-                name = name,
-                phone = phone,
-                logoURL = logoUrl,
-                pointEarningRules = rules
-            ).onSuccess {
-                pendingLogo = null
-                load(forceRefresh = true)
-            }.onFailure {
-                _events.value = Event(it.readableMessage().orEmpty())
-            }
-            _isLoading.value = false
         }
     }
 }

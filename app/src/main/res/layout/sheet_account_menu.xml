@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     IOS davranışı: hesap işlemleri soldan açılan bir yan menüde (AccountSideMenuViewController).
-    ANDROID karşılığı: bottom sheet. Android'de tek elle erişilebilir ve platformun
-    beklenen kalıbıdır; yan menü (drawer) ise ana navigasyon için ayrılmıştır.
+    ANDROID karşılığı: bottom sheet. Yan menü yalnızca çıkış içerir; hesap silme
+    Profil Bilgileri ekranındadır.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -26,8 +27,8 @@
         android:layout_marginTop="@dimen/space_xxs"
         android:textColor="@color/secondary_text"
         android:visibility="gone"
-        tools:ignore="MissingPrefix"
-        xmlns:tools="http://schemas.android.com/tools" />
+        tools:text="user@example.com"
+        tools:visibility="visible" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/signOutButton"
@@ -36,14 +37,6 @@
         android:layout_height="@dimen/button_height"
         android:layout_marginTop="@dimen/space_lg"
         android:text="@string/sign_out" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/deleteAccountButton"
-        style="@style/Widget.Kumbaram.Button.Text.Destructive"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/min_touch_target"
-        android:layout_marginTop="@dimen/space_xs"
-        android:text="@string/delete_account" />
 
     <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/accountProgress"

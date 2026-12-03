@@ -62,50 +62,81 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/imageCard"
-                        style="@style/Widget.Kumbaram.Card.Clickable"
+                    <TextView
+                        style="@style/TextAppearance.Kumbaram.Footnote"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
+                        android:layout_height="wrap_content"
+                        android:text="@string/create_reward_image_title"
+                        android:textColor="@color/secondary_text" />
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:padding="@dimen/space_md">
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs">
 
-                            <ImageView
-                                android:id="@+id/rewardImageView"
-                                android:layout_width="@dimen/form_thumbnail"
-                                android:layout_height="@dimen/form_thumbnail"
-                                android:background="@drawable/bg_image_placeholder"
-                                android:contentDescription="@string/cd_reward_image"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/ic_photo" />
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/imageCard"
+                            style="@style/Widget.Kumbaram.Card.Clickable"
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            app:cardBackgroundColor="@color/image_placeholder"
+                            app:layout_constraintDimensionRatio="1:1"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearance.Kumbaram.ImagePicker">
 
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/space_md"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
+                            <FrameLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <ImageView
+                                    android:id="@+id/rewardImageView"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:contentDescription="@string/cd_reward_image"
+                                    android:scaleType="centerCrop"
+                                    android:visibility="gone" />
+
+                                <LinearLayout
+                                    android:id="@+id/imageEmptyState"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:orientation="vertical">
+
+                                    <ImageView
+                                        android:layout_width="@dimen/icon_lg"
+                                        android:layout_height="@dimen/icon_lg"
+                                        android:contentDescription="@null"
+                                        android:src="@drawable/ic_plus" />
+
+                                    <TextView
+                                        android:id="@+id/imageHintTextView"
+                                        style="@style/TextAppearance.Kumbaram.Callout"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/space_sm"
+                                        android:text="@string/create_reward_image_add"
+                                        android:textColor="@color/secondary_text" />
+                                </LinearLayout>
 
                                 <TextView
-                                    style="@style/TextAppearance.Kumbaram.Headline"
+                                    android:id="@+id/changePhotoLabel"
+                                    style="@style/TextAppearance.Kumbaram.Callout"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:text="@string/create_reward_image_title" />
-
-                                <TextView
-                                    android:id="@+id/imageHintTextView"
-                                    style="@style/TextAppearance.Kumbaram.Footnote"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/create_reward_image_hint_add" />
-                            </LinearLayout>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
+                                    android:layout_gravity="bottom"
+                                    android:background="@color/qr_scanner_scrim"
+                                    android:gravity="center"
+                                    android:paddingVertical="@dimen/space_sm"
+                                    android:text="@string/create_reward_image_change"
+                                    android:textColor="@color/inverse_text"
+                                    android:visibility="gone" />
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/nameInputLayout"

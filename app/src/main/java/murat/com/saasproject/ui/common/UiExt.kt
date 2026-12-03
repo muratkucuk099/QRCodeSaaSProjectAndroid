@@ -16,6 +16,9 @@ import android.widget.ImageView
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.content.getSystemService
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import coil.load
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -100,13 +103,16 @@ fun Fragment.showConfirmDialog(
  * varsayılan olarak açıktır, böylece liste kaydırmalarında yeniden indirme olmaz.
  *
  * @param placeholder yükleme sırasında ve URL boşsa gösterilecek görsel.
+ * @param onLoading iOS `SDWebImageActivityIndicator.gray` karşılığı; true iken gri spinner.
  */
 fun ImageView.loadRemoteImage(
     url: String?,
     @DrawableRes placeholder: Int = R.drawable.bg_image_placeholder,
-    @DrawableRes error: Int = placeholder
+    @DrawableRes error: Int = placeholder,
+    onLoading: ((Boolean) -> Unit)? = null
 ) {
     if (url.isNullOrBlank()) {
+        onLoading?.invoke(false)
         setImageResource(placeholder)
         return
     }
@@ -114,6 +120,12 @@ fun ImageView.loadRemoteImage(
         crossfade(true)
         placeholder(placeholder)
         error(error)
+        listener(
+            onStart = { onLoading?.invoke(true) },
+            onCancel = { onLoading?.invoke(false) },
+            onError = { _, _ -> onLoading?.invoke(false) },
+            onSuccess = { _, _ -> onLoading?.invoke(false) }
+        )
     }
 }
 
@@ -172,6 +184,35 @@ fun EditText.doOnTextChange(action: (String) -> Unit) {
         override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
         override fun afterTextChanged(s: Editable?) = action(s?.toString().orEmpty())
     })
+}
+
+/**
+ * Status bar, navigation bar, ekran çentiği ve klavye kadar içeriği içeri alır.
+ *
+ * targetSdk 36'da sistem çubukları saydamdır ve içerik onların altına çizilir.
+ * Kök görünüm bu boşlukları padding yapınca toolbar status bar'ın altında,
+ * alt sekme çubuğu gesture alanının üstünde kalır. Inset'ler tüketilir; aksi
+ * halde BottomNavigationView aynı navigation bar boşluğunu bir kez daha ekler.
+ * Klavye açıkken alt boşluk, çubuk ile klavyeden büyük olanıdır (`adjustResize`).
+ */
+fun View.applySystemBarInsets() {
+    val initialLeft = paddingLeft
+    val initialTop = paddingTop
+    val initialRight = paddingRight
+    val initialBottom = paddingBottom
+    ViewCompat.setOnApplyWindowInsetsListener(this) { view, windowInsets ->
+        val bars = windowInsets.getInsets(
+            WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        )
+        val ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+        view.updatePadding(
+            left = initialLeft + bars.left,
+            top = initialTop + bars.top,
+            right = initialRight + bars.right,
+            bottom = initialBottom + maxOf(bars.bottom, ime)
+        )
+        WindowInsetsCompat.CONSUMED
+    }
 }
 
 fun View.setSingleClickListener(onClick: () -> Unit) {

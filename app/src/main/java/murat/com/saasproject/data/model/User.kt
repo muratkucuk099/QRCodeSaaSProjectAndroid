@@ -23,6 +23,7 @@ data class UserModel(
     val id: String,
     val name: String,
     val email: String,
+    val phone: String = "",
     val createdAt: Date,
     val businesses: List<UserBusiness> = emptyList(),
     val kvkkAcceptedAt: Date? = null,
@@ -32,6 +33,7 @@ data class UserModel(
         put("id", id)
         put("name", name)
         put("email", email)
+        put("phone", phone)
         put("createdAt", Timestamp(createdAt))
         put("businesses", businesses.map { it.toMap() })
         kvkkAcceptedAt?.let { put("kvkkAcceptedAt", Timestamp(it)) }
@@ -48,6 +50,7 @@ data class UserModel(
                 id = id,
                 name = name,
                 email = email,
+                phone = data["phone"] as? String ?: "",
                 createdAt = data.dateOrNow("createdAt"),
                 businesses = UserBusiness.listFromRaw(data["businesses"]),
                 kvkkAcceptedAt = data.dateOrNull("kvkkAcceptedAt"),

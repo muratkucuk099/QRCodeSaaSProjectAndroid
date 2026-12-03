@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Yayın imzası. Play'e güncelleme yüklemek için bu anahtar gerekir; repoya girmez.
+keystore.properties
+*.jks
+*.keystore
+/keystore/

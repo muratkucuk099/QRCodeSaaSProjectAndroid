@@ -1,5 +1,6 @@
 package murat.com.saasproject.ui.business
 
+import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.os.Build
 import android.os.Bundle
@@ -41,8 +42,7 @@ class CreateFragment : Fragment(R.layout.fragment_create) {
         }.getOrNull()
         if (bitmap != null) {
             rewardViewModel.selectedImage = bitmap
-            binding.rewardImageView.setImageBitmap(bitmap)
-            binding.imageHintTextView.setText(R.string.create_reward_image_hint_change)
+            showSelectedImage(bitmap)
         }
     }
 
@@ -83,8 +83,7 @@ class CreateFragment : Fragment(R.layout.fragment_create) {
                     binding.nameEditText.text = null
                     binding.descriptionEditText.text = null
                     binding.pointsEditText.text = null
-                    binding.rewardImageView.setImageResource(R.drawable.ic_photo)
-                    binding.imageHintTextView.setText(R.string.create_reward_image_hint_add)
+                    clearSelectedImage()
                     showSnackbar(R.string.create_reward_success)
                     businessHost()?.switchToRewards()
                 }
@@ -109,6 +108,21 @@ class CreateFragment : Fragment(R.layout.fragment_create) {
                 )
             }
         }
+    }
+
+    private fun showSelectedImage(bitmap: Bitmap) {
+        binding.rewardImageView.setImageBitmap(bitmap)
+        binding.rewardImageView.isVisible = true
+        binding.imageEmptyState.isVisible = false
+        binding.changePhotoLabel.isVisible = true
+    }
+
+    private fun clearSelectedImage() {
+        rewardViewModel.selectedImage = null
+        binding.rewardImageView.setImageDrawable(null)
+        binding.rewardImageView.isVisible = false
+        binding.imageEmptyState.isVisible = true
+        binding.changePhotoLabel.isVisible = false
     }
 
     private fun updateLoading() {

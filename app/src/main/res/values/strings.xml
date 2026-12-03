@@ -13,6 +13,7 @@
     <string name="cancel">İptal</string>
     <string name="dismiss">Vazgeç</string>
     <string name="close">Kapat</string>
+    <string name="back">Geri</string>
     <string name="save">Kaydet</string>
     <string name="edit">Düzenle</string>
     <string name="delete">Sil</string>
@@ -99,6 +100,13 @@
     <string name="delete_account_confirm_message">Hesabın ve ilişkili verilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
     <string name="delete_account_main_admin">Ana yönetici hesabı uygulama üzerinden silinemez.</string>
     <string name="delete_account_requires_recent_login">Güvenlik nedeniyle hesabını silmek için önce çıkış yapıp tekrar giriş yapman gerekiyor.</string>
+    <string name="account_profile_title">Profil Bilgileri</string>
+    <string name="account_profile_button">Profil Bilgileri</string>
+    <string name="account_profile_saved_title">Kaydedildi</string>
+    <string name="account_profile_saved_message">Profil bilgilerin güncellendi.</string>
+    <string name="cd_account_profile">Profil bilgileri</string>
+    <string name="create_reward_image_add">Görsel ekle</string>
+    <string name="create_reward_image_change">Değiştir</string>
     <!-- endregion -->
 
     <!-- region Sekmeler -->
